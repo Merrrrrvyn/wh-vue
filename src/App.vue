@@ -1,6 +1,6 @@
 <template>
   <div id="app">
-    <div class="header">
+    <div class="header" v-if="$store.state.path === 'home' ">
       <div class="logo"><img src="./assets/images/wistron.png" /></div>
       <div class="title">
         <div class="subtitle">華西系統專案部管理平台</div>
@@ -15,13 +15,13 @@
             content="登出"
             placement="top-end"
           >
-            <i class="el-icon-switch-button"></i>
+            <i class="el-icon-switch-button" @click="logout"></i>
           </el-tooltip>
           &nbsp;&nbsp;&nbsp;
         </div>
       </div>
     </div>
-    <div class="content">
+    <div class="content" v-if="$store.state.path === 'home' ">
       <div class="aside">
         <el-row class="tac">
           <el-col :span="24">
@@ -40,11 +40,11 @@
                   <span>工時</span>
                 </template>
                 <el-menu-item-group>
-                  <el-menu-item index="home">工時填寫</el-menu-item>
-                  <el-menu-item index="statisticaldetail"
-                    >工時詳情</el-menu-item
+                  <el-menu-item index="home" route="home">工時填寫</el-menu-item>
+                  <el-menu-item index="statisticaldetail" route="statisticaldetail"
+                    @click="">工時詳情</el-menu-item
                   >
-                  <el-menu-item index="statisticalanalysis"
+                  <el-menu-item index="statisticalanalysis" route="statisticalanalysis"
                     >工時報表</el-menu-item
                   >
                 </el-menu-item-group>
@@ -77,6 +77,11 @@
         <router-view />
       </div>
     </div>
+
+    <div class="login" v-if="$store.state.path === 'login' ">
+      <router-view />
+    </div>
+
   </div>
 </template>
 
@@ -97,11 +102,17 @@ export default {
     handleClose(key, keyPath) {
       console.log(key, keyPath);
     },
+    logout() {
+      // this.path = null
+      this.$router.push('/login')
+      this.$store.commit('setPathLogin')
+    }
   },
   created() {
     if (!!window.location.hash.replace(/#\//g, "")) {
       this.path = window.location.hash.replace(/#\//g, "");
-    } else {
+    } 
+    else {
       this.path = "home";
     }
   },
@@ -176,5 +187,10 @@ export default {
   width: 90%;
   height: 100%;
   float: left;
+}
+
+.login {
+  width: 100%;
+  height: 100%;
 }
 </style>

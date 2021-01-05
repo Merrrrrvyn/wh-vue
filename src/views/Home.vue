@@ -264,7 +264,7 @@
 
 <script>
 import { getSecondFieldData } from "../network/home-req.js";
-import { loginreq } from '../network/login-req'
+import { loginreq } from "../network/login-req";
 export default {
   name: "Home",
 
@@ -373,11 +373,13 @@ export default {
         console.log("secondFieldData:", this.secondFieldData);
         this.setSelectValue();
       })
-      .catch(err => console.log(err));
+      .catch((err) => console.log(err));
 
-    loginreq().then(res => {
-      console.log(res)
-    }).catch(err => console.log(err))
+    loginreq()
+      .then((res) => {
+        console.log(res);
+      })
+      .catch((err) => console.log(err));
   },
 };
 </script>

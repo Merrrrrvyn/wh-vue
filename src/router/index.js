@@ -3,13 +3,19 @@ import Router from 'vue-router'
 const Home = () => import('../views/Home')
 const Statisticaldetail = () => import('../views/StatisticalDetail')
 const StatisticalAnalysis = () => import('../views/StatisticalAnalysis')
+const Login = () => import('../views/Login')
 Vue.use(Router)
 
 export default new Router({
   routes: [
     {
       path: '',
-      component: Home
+      component: Login
+    },
+    {
+      path: '/login',
+      name: 'login',
+      component: Login
     },
     {
       path: '/home',
