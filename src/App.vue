@@ -78,7 +78,7 @@
       </div>
     </div>
 
-    <div class="login" v-if="$store.state.path === 'login' ">
+    <div class="login" v-if="$store.state.path === 'login' || $store.state.path === null ">
       <router-view />
     </div>
 
@@ -115,6 +115,9 @@ export default {
     else {
       this.path = "home";
     }
+    console.log('$store.state.path:', this.$store.state.path);
+    console.log('path:', this.path);
+    this.$store.commit('setPathHome')
   },
 };
 </script>

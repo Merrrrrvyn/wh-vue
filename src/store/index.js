@@ -7,7 +7,7 @@ Vue.use(Vuex)
 // 2.創建對象
 const store = new Vuex.Store({
     state: {
-        path: 'home'
+        path: null
     },
     mutations: {
         setPathLogin(state){
